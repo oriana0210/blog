@@ -2,39 +2,13 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-
-const projects = [
-  {
-    category: "AI APPLICATION",
-    title: "AI Pharmacy Assistant",
-    description:
-      "An AI workflow designed to support pharmacy operations, information retrieval and practical business assistance.",
-    tags: ["RAG", "AI Workflow", "LLM"],
-    gradient: "from-emerald-500/20 via-transparent to-transparent",
-  },
-  {
-    category: "AI CREATIVE",
-    title: "Generative Visual System",
-    description:
-      "An experimental AI content workflow combining prompt engineering, image generation and cinematic video production.",
-    tags: ["Prompt Engineering", "AI Video", "Workflow"],
-    gradient: "from-violet-500/20 via-transparent to-transparent",
-  },
-  {
-    category: "WEB PRODUCT",
-    title: "Language Learning Assistant",
-    description:
-      "A browser-based learning assistant that provides contextual translation, vocabulary and language analysis while users browse.",
-    tags: ["Next.js", "Chrome Extension", "AI"],
-    gradient: "from-blue-500/20 via-transparent to-transparent",
-  },
-];
+import { projects } from "@/lib/projects";
 
 export default function Projects() {
   return (
     <section
       id="projects"
-      className="border-t border-white/10 px-6 py-32"
+      className="scroll-mt-24 border-b border-black/10 bg-white px-6 py-24 transition-colors duration-700 dark:border-white/10 dark:bg-black sm:py-32"
     >
       <div className="mx-auto max-w-7xl">
         <motion.div
@@ -45,22 +19,27 @@ export default function Projects() {
         >
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="mb-4 text-sm font-medium uppercase tracking-[0.3em] text-zinc-500">
-                Selected Projects
+              <p className="mb-4 text-xs font-medium uppercase tracking-[0.28em] text-black/40 dark:text-white/40">
+                02 — Projects
               </p>
 
-              <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-                Things I&apos;m building.
+              <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">
+                Real projects,
+                <br />
+                <span className="text-black/35 dark:text-white/35">
+                  verifiable results.
+                </span>
               </h2>
             </div>
 
-            <p className="max-w-md text-sm leading-7 text-zinc-500">
-              A selection of experiments and products exploring AI,
-              automation, software and digital experiences.
+            <p className="max-w-md leading-7 text-black/55 dark:text-white/55">
+              Each project links to its source code. What is claimed here is
+              what the code actually does — including the defects found along
+              the way.
             </p>
           </div>
 
-          <div className="mt-16 grid gap-6 lg:grid-cols-3">
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
             {projects.map((project, index) => (
               <motion.article
                 key={project.title}
@@ -72,43 +51,66 @@ export default function Projects() {
                   delay: index * 0.1,
                 }}
                 whileHover={{ y: -8 }}
-                className="group relative min-h-[420px] overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition-colors duration-300 hover:border-white/20 hover:bg-white/[0.06]"
+                className="group relative flex min-h-[380px] flex-col overflow-hidden rounded-3xl border border-black/10 bg-zinc-50 p-7 transition-colors duration-300 hover:border-black/20 dark:border-white/10 dark:bg-zinc-950 sm:p-8 dark:hover:border-white/20"
               >
                 <div
-                  className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-60 transition-opacity duration-500 group-hover:opacity-100`}
+                  className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-60 transition-opacity duration-500 group-hover:opacity-100`}
                 />
 
                 <div className="relative flex h-full flex-col">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium tracking-[0.2em] text-zinc-500">
+                    <span className="text-xs font-medium tracking-[0.2em] text-black/40 dark:text-white/40">
                       {project.category}
                     </span>
 
                     <ArrowUpRight
                       size={20}
-                      className="text-zinc-600 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-white"
+                      className="text-black/30 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-black dark:text-white/30 dark:group-hover:text-white"
                     />
                   </div>
 
-                  <div className="mt-auto">
-                    <h3 className="text-2xl font-semibold">
-                      {project.title}
-                    </h3>
+                  <h3 className="mt-8 text-2xl font-semibold leading-snug">
+                    {project.title}
+                  </h3>
 
-                    <p className="mt-4 text-sm leading-7 text-zinc-500">
-                      {project.description}
-                    </p>
+                  <p className="mt-4 flex-1 text-sm leading-7 text-black/60 dark:text-white/60">
+                    {project.description}
+                  </p>
 
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full border border-white/10 bg-black/20 px-3 py-1 text-xs text-zinc-400 backdrop-blur-sm"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-black/10 px-3 py-1 text-xs text-black/55 dark:border-white/10 dark:text-white/55"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <p className="mt-6 border-t border-black/10 pt-4 text-xs leading-5 text-black/45 dark:border-white/10 dark:text-white/45">
+                    {project.highlight}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    <a
+                      href={project.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-black px-5 py-2 text-xs font-medium text-white transition-transform hover:-translate-y-0.5 dark:bg-white dark:text-black"
+                    >
+                      Source code ↗
+                    </a>
+                    {project.demo && (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-black/15 px-5 py-2 text-xs font-medium transition-transform hover:-translate-y-0.5 dark:border-white/15"
+                      >
+                        Live demo ↗
+                      </a>
+                    )}
                   </div>
                 </div>
               </motion.article>
