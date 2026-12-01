@@ -4,11 +4,10 @@ import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 
 const navItems = [
-  { name: "关于", href: "#about" },
-  { name: "交付运维", href: "#delivery" },
-  { name: "项目", href: "#projects" },
-  { name: "笔记", href: "#notes" },
-  { name: "联系", href: "#contact" },
+  { name: "About", href: "#about" },
+  { name: "Projects", href: "#projects" },
+  { name: "Experience", href: "#experience" },
+  { name: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
@@ -48,7 +47,7 @@ export default function Navbar() {
           href="#hero"
           className="text-xl font-semibold tracking-wide"
         >
-          FDE Portfolio
+          Yongjia Wang
         </a>
 
         {/* Desktop */}
