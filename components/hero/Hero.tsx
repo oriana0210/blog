@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { SITE } from "@/lib/site";
 
 export default function Hero() {
   return (
@@ -59,29 +60,42 @@ export default function Hero() {
         className="relative z-10 flex max-w-6xl flex-col items-center pt-20 text-center"
       >
         <p className="mb-7 text-sm font-medium uppercase tracking-[0.32em] text-black/45 dark:text-white/45">
-          Forward Deployed Engineer · FDE
+          {SITE.name} · {SITE.role}
         </p>
 
         <h1 className="text-5xl font-semibold leading-[1.03] tracking-[-0.04em] text-black sm:text-6xl md:text-7xl lg:text-8xl dark:text-white">
-          From Field Needs
+          From Trusted Data
           <br />
           <span className="text-black/30 dark:text-white/30">
-            to Reliable Delivery
+            to Working AI
           </span>
         </h1>
 
         <p className="mt-8 max-w-2xl text-base leading-7 text-black/50 dark:text-white/50 sm:text-lg">
-          业务理解 · AI 应用交付 · 自动化部署 · 稳定运维
+          Bank database migration experience — SQL validation and data
+          consistency — now building AI applications that are tested, cited
+          and documented. Based in {SITE.location}, available immediately.
         </p>
 
-        <motion.a
-          href="#projects"
-          whileHover={{ y: -4, scale: 1.02 }}
-          whileTap={{ scale: 0.97 }}
-          className="mt-10 rounded-full border border-black/10 bg-white/60 px-7 py-3 text-sm font-medium text-black shadow-sm backdrop-blur-xl transition hover:bg-white/80 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
-        >
-          查看交付实践
-        </motion.a>
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <motion.a
+            href="#projects"
+            whileHover={{ y: -4, scale: 1.02 }}
+            whileTap={{ scale: 0.97 }}
+            className="rounded-full bg-black px-7 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-black/85 dark:bg-white dark:text-black dark:hover:bg-white/85"
+          >
+            View projects
+          </motion.a>
+
+          <motion.a
+            href={`mailto:${SITE.email}`}
+            whileHover={{ y: -4, scale: 1.02 }}
+            whileTap={{ scale: 0.97 }}
+            className="rounded-full border border-black/10 bg-white/60 px-7 py-3 text-sm font-medium text-black shadow-sm backdrop-blur-xl transition hover:bg-white/80 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
+          >
+            Get in touch
+          </motion.a>
+        </div>
       </motion.div>
 
       <motion.div
