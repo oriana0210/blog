@@ -1,41 +1,55 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { SITE } from "@/lib/site";
 
 export default function Contact() {
   return (
     <section
       id="contact"
-      className="border-t border-white/10 px-6 py-32"
+      className="scroll-mt-24 bg-zinc-50 px-6 py-28 transition-colors duration-700 dark:bg-zinc-950 sm:py-36"
     >
-      <div className="mx-auto max-w-5xl text-center">
+      <div className="mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <p className="mb-5 text-sm font-medium uppercase tracking-[0.3em] text-zinc-500">
-            Contact
+          <p className="mb-5 text-xs font-medium uppercase tracking-[0.28em] text-black/40 dark:text-white/40">
+            04 — Contact
           </p>
 
-          <h2 className="text-5xl font-semibold tracking-tight md:text-7xl">
+          <h2 className="max-w-4xl text-5xl font-semibold tracking-tight sm:text-7xl">
             Let&apos;s build
             <br />
-            something useful.
+            <span className="text-black/35 dark:text-white/35">
+              something useful.
+            </span>
           </h2>
 
-          <p className="mx-auto mt-8 max-w-xl text-lg leading-8 text-zinc-500">
-            Interested in AI products, engineering, collaboration or just
-            exchanging ideas? Let&apos;s talk.
+          <p className="mt-7 max-w-xl leading-7 text-black/55 dark:text-white/55">
+            I am looking for data engineering, junior engineer and AI
+            solution roles in {SITE.location}. The fastest way to reach me is
+            email — or browse the code first and ask me about it.
           </p>
 
-          <a
-            href="mailto:hello@example.com"
-            className="mt-10 inline-flex rounded-full bg-white px-8 py-4 font-medium text-black transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(255,255,255,0.15)]"
-          >
-            Get in touch
-          </a>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a
+              href={`mailto:${SITE.email}`}
+              className="inline-flex rounded-full bg-black px-7 py-3 text-sm font-medium text-white transition-transform hover:-translate-y-1 dark:bg-white dark:text-black"
+            >
+              {SITE.email} ↗
+            </a>
+            <a
+              href={SITE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex rounded-full border border-black/15 px-7 py-3 text-sm font-medium transition-transform hover:-translate-y-1 dark:border-white/15"
+            >
+              GitHub ↗
+            </a>
+          </div>
         </motion.div>
       </div>
     </section>
