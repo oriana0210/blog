@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yongjia Wang — Portfolio Site
 
-## Getting Started
+Personal portfolio of Yongjia Wang (Data & AI Engineer, Tokyo). One page:
+Hero, About, Projects, Experience, Contact. Every project card links to its
+real source repository; results stated on the site are the results the code
+actually produced.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router) + React 19 + TypeScript
+- Tailwind CSS 4, Framer Motion, next-themes (dark/light)
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push this repo to GitHub.
+2. In Vercel, "Add New → Project" and import the repo.
+3. No environment variables are needed. Deploy.
 
-## Learn More
+## Content & links — single source of truth
 
-To learn more about Next.js, take a look at the following resources:
+All identity data and external links live in **`lib/site.ts`**; the project
+list lives in **`lib/projects.ts`** (consumed by the Projects component).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+To publish a live demo (e.g. after deploying Job Hunter or the Pharmacy
+Assistant to Streamlit Community Cloud), paste the URL into the matching
+field in `lib/site.ts`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```ts
+links: {
+  jobHunterDemo: "https://…",   // empty = the Demo button stays hidden
+  pharmacyDemo: "https://…",
+  …
+}
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Project cards automatically show a "Live Demo" button when the URL is set
+and hide it while it is empty — never ship a link that does not open.
