@@ -1,29 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
-const capabilities = [
-  {
-    number: "01",
-    title: "Data Engineering",
-    description:
-      "SQL conversion validation, data consistency checks and migration documentation on a core banking system — work where a wrong number is not an option.",
-  },
-  {
-    number: "02",
-    title: "Applied AI",
-    description:
-      "RAG proof-of-concepts and automation tools built end to end, with test sets, documented failure cases and fixes — not demos that only work once.",
-  },
-  {
-    number: "03",
-    title: "Engineering + Law",
-    description:
-      "A computer science degree plus a law double degree: a long-term asset for compliance-aware data work, and a reason I read requirements — and regulations — carefully.",
-  },
-];
+const factNumbers = ["01", "02", "03"];
 
 export default function About() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="about"
@@ -46,39 +30,26 @@ export default function About() {
       <div className="relative z-10 mx-auto grid max-w-7xl gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
         <div>
           <p className="mb-4 text-xs font-medium uppercase tracking-[0.28em] text-black/40 dark:text-white/40">
-            01 — About
+            {t.about.kicker}
           </p>
           <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-            Verify first.
-            <br />
-            <span className="text-black/35 dark:text-white/35">
-              Then build.
-            </span>
+            {t.about.heading}
           </h2>
         </div>
 
         <div>
           <div className="max-w-2xl text-base leading-8 text-black/65 dark:text-white/65 sm:text-lg">
-            <p>
-              I am an engineer in Tokyo working across data engineering and
-              applied AI. My professional experience is in financial data: on
-              a Japanese bank&apos;s database migration project, I owned SQL
-              conversion validation and data consistency verification, and
-              produced the documentation the delivery depended on.
-            </p>
-            <p className="mt-5">
-              I now build the same way I verified: small, complete systems —
-              a job-matching automation tool, a citation-backed RAG
-              assistant — each with tests and honest records of what failed.
-              English is my primary working language; I am based in Tokyo
-              and available immediately.
-            </p>
+            {t.about.paragraphs.map((paragraph, index) => (
+              <p key={index} className={index > 0 ? "mt-5" : undefined}>
+                {paragraph}
+              </p>
+            ))}
           </div>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {capabilities.map((item, index) => (
+            {t.about.facts.map((item, index) => (
               <motion.article
-                key={item.number}
+                key={factNumbers[index]}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
@@ -86,7 +57,7 @@ export default function About() {
                 className="rounded-3xl border border-black/10 bg-white/60 p-6 dark:border-white/10 dark:bg-white/[0.03]"
               >
                 <span className="font-mono text-sm text-black/35 dark:text-white/35">
-                  {item.number}
+                  {factNumbers[index]}
                 </span>
                 <h3 className="mt-5 text-lg font-semibold">{item.title}</h3>
                 <p className="mt-2.5 text-sm leading-6 text-black/55 dark:text-white/55">
