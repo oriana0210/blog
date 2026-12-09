@@ -102,7 +102,7 @@ export const en = {
           "Data consistency verification: aggregate checks, sampling comparison, anomaly analysis and reporting.",
           "Wrote and maintained migration SOPs, test records and technical documentation in Japanese.",
         ],
-        note: "After a traffic accident in March 2026, I returned on reduced hours and focused on verification and documentation until the project ended.",
+        note: null,
       },
       {
         period: "2021 — 2025",
