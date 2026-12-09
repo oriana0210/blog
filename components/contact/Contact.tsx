@@ -2,8 +2,11 @@
 
 import { motion } from "framer-motion";
 import { SITE } from "@/lib/site";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
 export default function Contact() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="contact"
@@ -17,21 +20,19 @@ export default function Contact() {
           transition={{ duration: 0.7 }}
         >
           <p className="mb-5 text-xs font-medium uppercase tracking-[0.28em] text-black/40 dark:text-white/40">
-            04 — Contact
+            {t.contact.kicker}
           </p>
 
           <h2 className="max-w-4xl text-5xl font-semibold tracking-tight sm:text-7xl">
-            Let&apos;s build
+            {t.contact.headingLine1}
             <br />
             <span className="text-black/35 dark:text-white/35">
-              something useful.
+              {t.contact.headingLine2}
             </span>
           </h2>
 
           <p className="mt-7 max-w-xl leading-7 text-black/55 dark:text-white/55">
-            I am looking for data engineering, junior engineer and AI
-            solution roles in {SITE.location}. The fastest way to reach me is
-            email — or browse the code first and ask me about it.
+            {t.contact.body}
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
@@ -47,7 +48,7 @@ export default function Contact() {
               rel="noopener noreferrer"
               className="inline-flex rounded-full border border-black/15 px-7 py-3 text-sm font-medium transition-transform hover:-translate-y-1 dark:border-white/15"
             >
-              GitHub ↗
+              {t.contact.github}
             </a>
           </div>
         </motion.div>

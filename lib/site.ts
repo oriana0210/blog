@@ -6,14 +6,14 @@
  */
 export const SITE = {
   name: "Yongjia Wang",
-  role: "Data & AI Engineer",
+  role: "Junior Engineer — Backend / Data / AI Applications",
   email: "yongjiawang529@gmail.com",
   github: "https://github.com/oriana0210",
   location: "Tokyo, Japan",
   links: {
-    jobHunterDemo: "",
+    jobHunterDemo: "https://job-hunter-oriana0210-1.streamlit.app/",
     jobHunterRepo: "https://github.com/oriana0210/job-hunter",
-    pharmacyDemo: "",
+    pharmacyDemo: "https://pharmacy-rag-oriana0210.streamlit.app/",
     pharmacyRepo: "https://github.com/oriana0210/pharmacy-rag",
     springRepo: "https://github.com/oriana0210/springboot-blog",
     blogRepo: "https://github.com/oriana0210/blog",

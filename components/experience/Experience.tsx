@@ -1,40 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-
-const experience = [
-  {
-    period: "Feb 2026 — Sep 2026",
-    role: "Engineer — Database Migration Project",
-    org: "AgentSolution · Client: Japanese bank",
-    points: [
-      "SQL conversion validation between the source system and the Oracle target, confirming query-result consistency after migration.",
-      "Data consistency verification: aggregate checks, sampling comparison, anomaly analysis and reporting.",
-      "Wrote and maintained migration SOPs, test records and technical documentation in Japanese.",
-    ],
-    note: "After a traffic accident in March 2026, I returned on reduced hours and focused on verification and documentation until the project ended.",
-  },
-  {
-    period: "Nov 2023 — Dec 2023",
-    role: "Cybersecurity Elite Training Camp",
-    org: "Deloitte",
-    points: [
-      "Simulated consulting engagement for an EV maker's export to Europe: GDPR / WP.29 analysis, cross-border data compliance risks, and data-protection solution design.",
-    ],
-    note: null,
-  },
-  {
-    period: "Apr 2022 — Sep 2022",
-    role: "Embedded Developer",
-    org: "RoboMaster Robotics Competition",
-    points: [
-      "STM32 embedded development and hardware debugging: motor control, sensor data acquisition and CAN communication.",
-    ],
-    note: null,
-  },
-];
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
 export default function Experience() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="experience"
@@ -48,15 +19,15 @@ export default function Experience() {
           transition={{ duration: 0.7 }}
         >
           <p className="mb-4 text-xs font-medium uppercase tracking-[0.28em] text-black/40 dark:text-white/40">
-            03 — Experience
+            {t.experience.kicker}
           </p>
 
           <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">
-            Experience.
+            {t.experience.heading}
           </h2>
 
           <div className="mt-14 flex flex-col gap-6">
-            {experience.map((item, index) => (
+            {t.experience.items.map((item, index) => (
               <motion.article
                 key={item.role}
                 initial={{ opacity: 0, y: 24 }}

@@ -2,8 +2,10 @@
 
 import { motion } from "framer-motion";
 import { SITE } from "@/lib/site";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
 export default function Hero() {
+  const { t } = useLanguage();
   return (
     <section
       id="hero"
@@ -60,21 +62,23 @@ export default function Hero() {
         className="relative z-10 flex max-w-6xl flex-col items-center pt-20 text-center"
       >
         <p className="mb-7 text-sm font-medium uppercase tracking-[0.32em] text-black/45 dark:text-white/45">
-          {SITE.name} · {SITE.role}
+          {t.hero.location} · {t.hero.availability}
         </p>
 
         <h1 className="text-5xl font-semibold leading-[1.03] tracking-[-0.04em] text-black sm:text-6xl md:text-7xl lg:text-8xl dark:text-white">
-          From Trusted Data
-          <br />
-          <span className="text-black/30 dark:text-white/30">
-            to Working AI
-          </span>
+          {SITE.name}
         </h1>
 
+        <p className="mt-6 text-xl font-medium tracking-tight text-black/70 dark:text-white/70 sm:text-2xl">
+          {t.hero.role}
+        </p>
+
         <p className="mt-8 max-w-2xl text-base leading-7 text-black/50 dark:text-white/50 sm:text-lg">
-          Bank database migration experience — SQL validation and data
-          consistency — now building AI applications that are tested, cited
-          and documented. Based in {SITE.location}, available immediately.
+          {t.hero.intro}
+        </p>
+
+        <p className="mt-5 text-sm font-medium text-black/45 dark:text-white/45">
+          {t.hero.languages}
         </p>
 
         <div className="mt-10 flex flex-wrap justify-center gap-3">
@@ -84,16 +88,18 @@ export default function Hero() {
             whileTap={{ scale: 0.97 }}
             className="rounded-full bg-black px-7 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-black/85 dark:bg-white dark:text-black dark:hover:bg-white/85"
           >
-            View projects
+            {t.hero.viewProjects}
           </motion.a>
 
           <motion.a
-            href={`mailto:${SITE.email}`}
+            href={SITE.github}
+            target="_blank"
+            rel="noopener noreferrer"
             whileHover={{ y: -4, scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
             className="rounded-full border border-black/10 bg-white/60 px-7 py-3 text-sm font-medium text-black shadow-sm backdrop-blur-xl transition hover:bg-white/80 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
           >
-            Get in touch
+            {t.hero.github}
           </motion.a>
         </div>
       </motion.div>
@@ -106,7 +112,7 @@ export default function Hero() {
           repeat: Infinity,
         }}
       >
-        <span>Scroll</span>
+        <span>{t.hero.scroll}</span>
         <span className="h-8 w-px bg-black/20 dark:bg-white/20" />
       </motion.div>
     </section>

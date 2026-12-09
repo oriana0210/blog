@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ThemeProvider from "@/components/theme/ThemeProvider";
+import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,13 +15,13 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Portfolio of Yongjia Wang, a Tokyo-based engineer working across data engineering and applied AI: bank database migration validation experience, a job-matching automation tool, and a citation-backed RAG assistant — each with real, verifiable results.";
+  "Portfolio of Yongjia Wang, a Tokyo-based junior engineer focused on backend development, data management and AI applications: bank database migration validation experience, a job-matching automation tool, a citation-backed RAG assistant and a Spring Boot blog system — each with real, verifiable results.";
 
 export const metadata: Metadata = {
-  title: "Yongjia Wang — Data & AI Engineer",
+  title: "Yongjia Wang — Junior Engineer · Backend / Data / AI Applications",
   description,
   openGraph: {
-    title: "Yongjia Wang — Data & AI Engineer",
+    title: "Yongjia Wang — Junior Engineer · Backend / Data / AI Applications",
     description,
     type: "website",
     locale: "en_US",
@@ -37,7 +38,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <LanguageProvider>{children}</LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

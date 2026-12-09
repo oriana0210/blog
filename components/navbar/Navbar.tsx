@@ -1,25 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
-
-const navItems = [
-  { name: "About", href: "#about" },
-  { name: "Projects", href: "#projects" },
-  { name: "Experience", href: "#experience" },
-  { name: "Contact", href: "#contact" },
-];
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import LanguageSwitcher from "@/components/language/LanguageSwitcher";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  // True only after hydration on the client; false during SSR, so the
+  // theme toggle (which depends on the client-side theme) never mismatches.
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   const { theme, setTheme } = useTheme();
+  const { t } = useLanguage();
+
+  const navItems = [
+    { name: t.nav.about, href: "#about" },
+    { name: t.nav.projects, href: "#projects" },
+    { name: t.nav.experience, href: "#experience" },
+    { name: t.nav.skills, href: "#skills" },
+    { name: t.nav.contact, href: "#contact" },
+  ];
 
   useEffect(() => {
-    setMounted(true);
-
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 30);
     };
@@ -43,18 +51,15 @@ export default function Navbar() {
             : "bg-transparent"
         }`}
       >
-        <a
-          href="#hero"
-          className="text-xl font-semibold tracking-wide"
-        >
+        <a href="#hero" className="text-xl font-semibold tracking-wide">
           Yongjia Wang
         </a>
 
         {/* Desktop */}
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-6 md:flex">
           <ul className="flex items-center gap-8">
             {navItems.map((item) => (
-              <li key={item.name}>
+              <li key={item.href}>
                 <a
                   href={item.href}
                   className="text-sm text-black/55 transition hover:text-black dark:text-white/55 dark:hover:text-white"
@@ -65,12 +70,14 @@ export default function Navbar() {
             ))}
           </ul>
 
+          <LanguageSwitcher />
+
           {mounted && (
             <button
               type="button"
               onClick={toggleTheme}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-black/5 text-sm transition hover:bg-black/10 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
-              aria-label="Toggle theme"
+              aria-label={t.nav.toggleTheme}
             >
               {theme === "dark" ? "☀" : "☾"}
             </button>
@@ -79,12 +86,14 @@ export default function Navbar() {
 
         {/* Mobile */}
         <div className="flex items-center gap-2 md:hidden">
+          <LanguageSwitcher />
+
           {mounted && (
             <button
               type="button"
               onClick={toggleTheme}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 dark:border-white/10"
-              aria-label="Toggle theme"
+              aria-label={t.nav.toggleTheme}
             >
               {theme === "dark" ? "☀" : "☾"}
             </button>
@@ -94,7 +103,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setIsOpen(!isOpen)}
             className="flex h-9 w-9 items-center justify-center text-xl"
-            aria-label="Toggle menu"
+            aria-label={t.nav.toggleMenu}
           >
             {isOpen ? "×" : "☰"}
           </button>
@@ -105,7 +114,7 @@ export default function Navbar() {
         <div className="mx-4 mt-2 rounded-2xl border border-black/10 bg-white/95 p-6 shadow-xl backdrop-blur-xl dark:border-white/10 dark:bg-black/95 md:hidden">
           <ul className="flex flex-col gap-5">
             {navItems.map((item) => (
-              <li key={item.name}>
+              <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={() => setIsOpen(false)}
